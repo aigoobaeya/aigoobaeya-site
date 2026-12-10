@@ -25,7 +25,7 @@ main{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height
 .logo{font:400 17px/1.02 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;text-align:center}
 #re{display:none;min-height:44px;font-size:14px}
 .hero{flex:1;display:flex;flex-direction:column;padding-bottom:22px}
-.pic{position:relative;margin:28px 0 0;aspect-ratio:4/5;max-height:62vh;overflow:hidden;background:#efe9e3}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic{position:relative;margin:28px 0 0;aspect-ratio:4/5;max-height:62vh;overflow:hidden;background:#eef0f3}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .b{display:flex;align-items:center;justify-content:center;width:100%;height:58px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;text-decoration:none}
 #go{margin-top:24px;position:relative;justify-content:space-between;padding:0 18px;font-weight:400}.cap{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:10px 0 26px}.cap span:last-child{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}.mn{margin-top:22px;border-top:1px solid var(--ink)}.mn>*{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);text-decoration:none;text-align:left}
@@ -55,7 +55,7 @@ body.bo #bf{display:none}body.bus.bo #re{display:block}#bm{margin:16px 0}#bm:emp
 .tx{display:flex;align-items:center;gap:18px;margin:18px 0 26px}.tx span{flex:1;min-width:0;font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx button{min-height:52px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}select{width:100%;height:52px;margin-top:18px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;font:inherit;font-size:16px;color:inherit;-webkit-appearance:none;appearance:none}
 </style></head><body><main>
 <div class="top"><a class="logo" id="hm" href="./" aria-label="아이고배야 첫 화면">Aigoo<br>Baeya</a><button id="re">다시 찾기</button></div>
-<section class="hero"><div class="pic"><img src="belly.jpg" alt="배 클로즈업"></div><h1>제일 가까운 화장실</h1><button id="go" class="b">제일 가까운 화장실 찾기<span>→</span></button><div class="mn"><button id="bg">버스 안에서 찾기<span>→</span></button><button id="sg2">지하철 안에서 찾기<span>→</span></button><a href="test/">똥쟁이 유형 테스트<span>→</span></a></div></section>
+<section class="hero"><div class="pic"><img src="snow_hero.jpg" alt="눈밭 한가운데 놓인 변기"></div><h1>제일 가까운 화장실</h1><button id="go" class="b">제일 가까운 화장실 찾기<span>→</span></button><div class="mn"><button id="bg">버스 안에서 찾기<span>→</span></button><button id="sg2">지하철 안에서 찾기<span>→</span></button><a href="test/">똥쟁이 유형 테스트<span>→</span></a></div></section>
 <section id="bs"><form id="bf"><label for="bn">타고 있는 버스 번호</label><input id="bn" autocomplete="off" autocapitalize="characters" placeholder="143" enterkeyhint="search"><div id="bl"></div><button class="b">내릴 정거장 찾기</button></form><p id="bm" role="status"></p><div id="br"></div></section><section id="ss"><p class="hd2">지하철 · 수도권</p><div id="sr"></div></section>
 <div id="sb"><label for="q">역이나 건물 이름</label><input id="q" autocomplete="off" placeholder="강남역" enterkeyhint="search"><div id="sg"></div></div>
 <p id="msg" role="status"></p><div id="r"></div><button id="more">더 보기</button>
