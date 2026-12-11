@@ -1,4 +1,4 @@
-const V='ab-1796959968';
+const V='ab-1796960178';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','sub.json','app.webmanifest','icon-192.png'])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='ab-data').map(k=>caches.delete(k)))).then(()=>clients.claim()))});
 function put(r,res,n){if(res&&res.ok&&res.type==='basic'){const cl=res.clone();caches.open(n||V).then(c=>c.put(r,cl))}return res}
