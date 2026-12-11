@@ -207,7 +207,7 @@ function show(p){if(at!==la){pk=0;la=at}if(p)pk=p;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function r(){var v=g(),w=document.getElementById('rc');if(!w)return;w.hidden=!v.length;var k;try{k=localStorage.getItem('ab_map')==='k'}catch(e){k=false}
 document.getElementById('rcl').innerHTML=v.map(function(x){var nm=esc(x.n),q=encodeURIComponent(x.n.replace(/[,/]/g,' ')),d=' data-la="'+x.a+'" data-lo="'+x.o+'" data-nm="'+nm+'"',href=k?'https://map.kakao.com/link/to/'+q+','+x.a+','+x.o:'https://map.naver.com/p/search/'+encodeURIComponent(x.n);
-return '<div class="rcr"><a target="_blank" rel="noopener" data-mp="'+(k?'k':'n')+'"'+d+' href="'+href+'"><span>'+nm+'</span><small>길찾기 →</small></a><button type="button" class="rvb" data-rv'+d+'>후기</button></div>'}).join('')}
+return '<div class="rcr"><a target="_blank" rel="noopener" data-mp="'+(k?'k':'n')+'"'+d+' href="'+href+'"><span>'+nm+'</span><small>길찾기 →</small></a><button type="button" class="rvb" data-rv'+d+'>후기 남기기</button></div>'}).join('')}
 document.addEventListener('click',function(e){var a=e.target.closest('#r .go2 a');if(!a)return;try{var x=L[sel].x}catch(_){return}if(!x)return;var v=g().filter(function(y){return !(y.a===x[1]&&y.o===x[2])});v.unshift({n:x[0],a:x[1],o:x[2]});s(v.slice(0,3));r()},true);
 document.getElementById('rcx').onclick=function(){s([]);r()};r()})()</script><script>(function(){function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;var w=document.getElementById('a2');
