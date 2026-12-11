@@ -85,7 +85,7 @@ const MK='ab_map',gm=()=>{try{return localStorage.getItem(MK)}catch(e){return nu
 function maps(x){const p=gm(),d=`data-la="${x[1]}" data-lo="${x[2]}" data-nm="${E(x[0])}"`,
  n=c=>`<a class="${c}" data-mp="n" ${d} target="_blank" rel="noopener" href="${nu(x)}">네이버지도로 길찾기<span>→</span></a>`,
  k=c=>`<a class="${c}" data-mp="k" ${d} target="_blank" rel="noopener" href="${kw(x)}">카카오맵으로 길찾기<span>→</span></a>`;
- return p==='k'?`<div class="go2">${k('b')}${n('b w')}</div>`:`<div class="go2">${n('b')}${k('b w')}</div>`}
+ return `<div class="go2">${n('b')}${k('b w')}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-mp]');if(!a)return;const m=a.dataset.mp,la=a.dataset.la,lo=a.dataset.lo,nm=a.dataset.nm;
  try{localStorage.setItem(MK,m);localStorage.setItem('ab_last',JSON.stringify({n:nm,a:+la,o:+lo,t:Date.now()}))}catch(_){}
  const A=/Android/i.test(navigator.userAgent),I=/iPhone|iPad|iPod/i.test(navigator.userAgent);if(!A&&!I)return;e.preventDefault();
