@@ -269,12 +269,12 @@ function thanks(x,msg){setTimeout(function(){w.querySelectorAll('.rq,.rm,.rg').f
 function open(l){var r={id:dv+'-'+(l.auto?l.t:Date.now()),n:l.n,la:l.a,lo:l.o,t:l.t||Date.now()},nm=esc(String(l.n).replace(/\s*(공중)?화장실\s*$/,''));
  w.innerHTML='<div class="rh"><div><small>'+(l.auto?when(l.t):'후기 남기기')+'</small><b>'+nm+' 화장실, 어땠어요?</b><em>다음 똥쟁이를 위해 3초만.</em></div><button type="button" data-x>'+(l.auto?'안 갔어요':'닫기')+'</button></div>'
  +Q.map(function(q){return '<div class="rq"><span>'+q[1]+'</span><div>'+q[2].map(function(o){return '<button type="button" data-k="'+q[0]+'" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join('')+'</div></div>'}).join('')
- +'<form class="rm"><input name="m" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="한마디 남기기 (예: 2층 카페 옆 문으로)"><button type="submit">남기기</button></form>'
+ +'<form class="rm"><input name="m" maxlength="100" autocomplete="off" enterkeyhint="send" placeholder="한마디 더 (선택, 예: 2층 카페 옆 문으로)"><button type="submit">남기기</button></form>'
  +'<button type="button" class="rg" data-g>여기 화장실이 없어졌어요</button>';
  w.hidden=false;document.body.classList.add('rvon');
  var x=w.querySelector('[data-x]');x.onclick=function(){done(l);off()};
  w.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k;r[k]=+b.dataset.v;w.querySelectorAll('[data-k="'+k+'"]').forEach(function(y){y.setAttribute('aria-pressed',y===b)});
-  done(l);save(r);x.textContent='닫기';if(Q.every(function(q){return q[0] in r})&&!w.querySelector('.rm input').value)thanks(x,'고마워요. 다음 똥쟁이가 덕분에 살았어요.')}});
+  done(l);save(r);x.textContent='닫기';if(Q.every(function(q){return q[0] in r})){x.textContent='완료';x.style.cssText='color:var(--ink);font-weight:600;font-size:15px';x.onclick=function(){var v=f.m.value.trim();if(v){f.requestSubmit();return}thanks(x,'고마워요. 다음 똥쟁이가 덕분에 살았어요.')}}}});
  var f=w.querySelector('.rm');f.onsubmit=function(e){e.preventDefault();var v=f.m.value.trim();if(!v)return;r.m=v.slice(0,100);done(l);save(r);f.m.blur();thanks(x,'고마워요. 한마디 잘 받았어요.')};
  w.querySelector('[data-g]').onclick=function(){r.g=1;done(l);save(r);thanks(x,'알려 줘서 고마워요. 확인해서 지도에서 정리할게요.')};
 }
