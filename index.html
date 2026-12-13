@@ -214,7 +214,7 @@ async function route(keep){const A=RA,Bp=RB,T=dist(A.a,A.o,Bp.a,Bp.o);$('rtl').i
  const seg=Math.max(400,T/8),slot={};for(const w of W){const k=Math.floor(w.along/seg);if(!slot[k]||w.sc<slot[k].sc)slot[k]=w}const best=Object.keys(slot).sort((a,b)=>a-b).map(k=>slot[k]);
  const rv=w=>{const a=w.a;if(!a||!a.n)return'';const p=[];if(a.vg)p.push('괜찮음 '+a.vg);if(a.vb)p.push('별로 '+a.vb);return p.length?' · '+p.join(' · '):''};
  const row=(w,i)=>`<div class="rw"><button type="button" data-ri="${i}"><span class="k">${mn(w.along)}분</span><span class="n">${E(w.x[0])}<small>길에서 ${rkm(w.off)}${w.x[8]==='지하철'?' · 지하철역':''}${rv(w)}</small></span><span class="o">${w.o===true?'열림':'시간 확인'}</span></button></div>`;
- const big=W.length?`가다가 마려워도 괜찮습니다.<br>가는 길에 화장실이 <em>${W.length}곳</em> 있습니다.`:'가는 길 근처에는<br>지금 열린 화장실이 없습니다.';
+ const big=W.length?`가다가 배가 아파도 괜찮습니다.<br>가는 길에 화장실이 <em>${W.length}곳</em> 있습니다.`:'가는 길 근처에는<br>지금 열린 화장실이 없습니다.';
  const sub=W.length?`걸어가면 평균 ${et} 하나씩 지나갑니다.`:'출발 전에 한 번 다녀오면 마음 편합니다.';
  const note=gap>1000&&W.length?`<p class="rnote">${E(g0)} 다음 ${mn(gap)}분쯤은 화장실이 드뭅니다. 그 전에 한 번 들르면 마음 편합니다.</p>`:'';
  const strip=segHTML(W,T,mn);
@@ -276,7 +276,7 @@ async function routePT(A,Bp,T){$('rtm').textContent='대중교통 경로 찾는 
  const lab=o=>o.legs.map(l=>l.k==='sub'?'지하철 '+[l.ST[0].L,...l.ST.filter(x=>x.tr).map(x=>x.tr)].map(LN).join(' → '):'버스 '+l.no+'번').join(' → ');
  const draw2=()=>{const o=O[cur];let nStop=0,nHas=0,inside=0,mins=0;
   for(const l of o.legs){if(l.k==='sub'){nStop+=l.ST.length;nHas+=l.ST.filter(x=>x.t.length).length;inside+=l.ST.filter(x=>x.t.some(y=>y.g===1)).length;mins+=l.ST.length*2}else{nStop+=l.seg.length;nHas+=l.seg.filter(x=>x.t.length).length;mins+=Math.round(l.seg.length*1.6)}}
-  const big=nHas>=nStop*.6?`가다가 마려워도 괜찮습니다.<br>지나는 곳 <em>${nHas}곳</em>에 화장실이 있습니다.`:`가는 길 중간중간<br>화장실이 <em>${nHas}곳</em> 있습니다.`;
+  const big=nHas>=nStop*.6?`가다가 배가 아파도 괜찮습니다.<br>지나는 곳 <em>${nHas}곳</em>에 화장실이 있습니다.`:`가는 길 중간중간<br>화장실이 <em>${nHas}곳</em> 있습니다.`;
   const sub=`${nHas>=nStop-1?'급하면 바로 다음 정거장에서 내리면 됩니다.':`평균 ${Math.max(2,Math.round(o.cost/Math.max(1,nHas)))}분마다 화장실 있는 곳을 지납니다.`}${inside?` 지하철역 ${inside}곳은 개찰구 안이라 카드를 다시 찍지 않아도 됩니다.`:''}`;
   const st=x=>{const g=x.t.some(y=>y.g===1),q=x.t.some(y=>y.g===0);return x.t.length?(g?'개찰구 안':'')+(g&&q?' · ':'')+(q?'개찰구 밖':''):'화장실 없음'};
   let body='',li=0;for(const l of o.legs){const P=l.k==='sub'?l.ST:l.seg,h=P.filter(x=>x.t.length).length,gin=l.k==='sub'?P.filter(x=>x.t.some(y=>y.g===1)).length:0;
@@ -308,7 +308,7 @@ async function routeCar(A,Bp,T){$('rtm').textContent='도로 경로 찾는 중';
  W.sort((a,b)=>a.along-b.along);$('rtm').textContent='';const min=m=>Math.max(1,Math.round(m/v/60));
  const gas=W.filter(w=>w.gas).length,seg=Math.max(1500,TL/8),slot={};for(const w of W){const k=Math.floor(w.along/seg);if(!slot[k]||w.sc<slot[k].sc)slot[k]=w}const best=Object.keys(slot).sort((a,b)=>a-b).map(k=>slot[k]);
  let gap=0,g0='출발',prev=0,pn='출발';for(const w of W){if(w.along-prev>gap){gap=w.along-prev;g0=pn}prev=w.along;pn=w.x[0]}if(TL-prev>gap){gap=TL-prev;g0=pn}
- const big=W.length?`가다가 마려워도 괜찮습니다.<br>가는 길에 화장실이 <em>${W.length}곳</em> 있습니다.`:'가는 길 근처에는<br>지금 열린 화장실이 없습니다.';
+ const big=W.length?`가다가 배가 아파도 괜찮습니다.<br>가는 길에 화장실이 <em>${W.length}곳</em> 있습니다.`:'가는 길 근처에는<br>지금 열린 화장실이 없습니다.';
  const sub=W.length?`운전하면 평균 ${Math.max(1,Math.round(R.dur/60/(W.length+1)))}분마다 하나씩 지나갑니다.${gas?` 차 세우기 쉬운 주유소·충전소가 ${gas}곳 있습니다.`:''}`:'출발 전에 한 번 다녀오면 마음 편합니다.';
  const note=gap>8000&&W.length?`<p class="rnote">${E(g0)} 다음 약 ${min(gap)}분은 화장실이 드뭅니다. 그 전에 한 번 들르면 마음 편합니다.</p>`:'';
  const strip=segHTML(W,TL,min);
