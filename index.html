@@ -344,9 +344,9 @@ function done(l){if(l.auto)s(D,{t:l.t})}
 function off(){w.hidden=true;document.body.classList.remove('rvon')}
 function save(r){r.at=Date.now();var m=(g('ab_rv')||[]).filter(function(x){return x.id!==r.id});m.unshift(r);s('ab_rv',m.slice(0,30));rvMine(r);
  if(REC){try{r.dv=dv;fetch(REC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(r,function(k,v){return k==='_q'?undefined:v}),keepalive:true,mode:'no-cors'})}catch(e){}}}
-function thanks(x,msg){setTimeout(function(){w.querySelectorAll('.rq,.rm,.rg,.vb3,.vst').forEach(function(y){y.remove()});x.remove();w.insertAdjacentHTML('beforeend','<p class="ty">'+msg+'<small>남긴 기록은 다른 사람들이 이 화장실을 고를 때 보여요.</small></p>');setTimeout(off,3500)},300)}
+function thanks(x,msg){setTimeout(function(){w.querySelectorAll('.rq,.rm,.rg,.vb3,.vst').forEach(function(y){y.remove()});x.remove();w.insertAdjacentHTML('beforeend','<p class="ty">'+msg+'<small>남기신 후기는 다른 분들이 화장실을 고를 때 함께 보입니다.</small></p>');setTimeout(off,3500)},300)}
 function open(l){var r={id:dv+'-'+(l.auto?l.t:Date.now()),n:l.n,la:l.a,lo:l.o,t:l.t||Date.now()},nm=esc(String(l.n).replace(/\s*(공중)?화장실\s*$/,''));
- w.innerHTML='<div class="rh"><div>'+(l.auto?'<small>'+when(l.t)+'</small>':'')+'<b>'+nm+' 화장실, 어땠어요?</b><em>남겨 주신 후기로 더 나은 화장실을 먼저 추천해 드려요.</em></div><button type="button" data-x>'+(l.auto?'안 갔어요':'Close')+'</button></div>'
+ w.innerHTML='<div class="rh"><div>'+(l.auto?'<small>'+when(l.t)+'</small>':'')+'<b>'+nm+' 화장실, 어땠어요?</b><em>남겨 주신 후기는 열려 있고 깨끗한 화장실을 먼저 추천하는 데 쓰입니다.</em></div><button type="button" data-x>'+(l.auto?'안 갔어요':'Close')+'</button></div>'
  +'<div class="vb3"><button type="button" data-vv="1">괜찮았어요</button><button type="button" data-vv="2">별로였어요</button><button type="button" data-vv="3">못 썼어요</button></div><div class="vst"></div>';
  w.hidden=false;document.body.classList.add('rvon');
  var x=w.querySelector('[data-x]');x.onclick=function(){done(l);off()};
@@ -364,8 +364,8 @@ function open(l){var r={id:dv+'-'+(l.auto?l.t:Date.now()),n:l.n,la:l.a,lo:l.o,t:
    r.tg=[];if(v===3){delete r.g;r.o=0}
    bs.forEach(function(y){if(y.getAttribute('aria-pressed')!=='true')return;var u=T[+y.dataset.ci];if(v!==3||u[1]==='o2')r.tg.push(v===3?'비번 필요':u[0]);if(u[1])r[u[1][0]]=+u[1].slice(1)});
    save(r)}});
-  f.onsubmit=function(e){e.preventDefault();var m=f.m.value.trim();if(!m)return;r.m=m.slice(0,100);save(r);f.m.blur();thanks(x,'고마워요. 한마디 잘 받았어요.')};
-  st.querySelector('.vdn').onclick=function(){if(f.m.value.trim()){f.requestSubmit();return}thanks(x,v===3?'알려 줘서 고마워요. 이 화장실은 추천 순서에서 뒤로 보낼게요.':'고마워요. 이 후기로 더 나은 화장실을 먼저 추천할게요.')};
+  f.onsubmit=function(e){e.preventDefault();var m=f.m.value.trim();if(!m)return;r.m=m.slice(0,100);save(r);f.m.blur();thanks(x,'감사합니다. 한마디 잘 받았습니다.')};
+  st.querySelector('.vdn').onclick=function(){if(f.m.value.trim()){f.requestSubmit();return}thanks(x,v===3?'알려 주셔서 감사합니다. 이 화장실은 추천 순서에서 뒤로 보내겠습니다.':'감사합니다. 이 후기로 더 나은 화장실을 먼저 추천하겠습니다.')};
   x.textContent='Close';x.onclick=function(){off()}}
 }
 
@@ -397,7 +397,7 @@ function addOpen(){var pos=null;
  navigator.geolocation.getCurrentPosition(function(p){pos=p.coords;st.textContent='위치를 찾았어요 (오차 약 '+Math.round(pos.accuracy)+'m).';sb.disabled=false},function(){st.textContent='위치를 못 잡았어요. 위치 권한을 켜고 다시 열어 주세요.'},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
  f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim();if(!n||!pos)return;
   try{fetch(REC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'add',n:n,m:f.m.value.trim(),la:pos.latitude,lo:pos.longitude,ac:pos.accuracy,dv:dv}),keepalive:true,mode:'no-cors'})}catch(_){}
-  f.remove();w.querySelector('.anote').remove();x.remove();w.insertAdjacentHTML('beforeend','<p class="ty">고마워요. 확인해서 지도에 넣을게요.<small>보통 며칠 안에 반영돼요.</small></p>');setTimeout(off,3500)}}
+  f.remove();w.querySelector('.anote').remove();x.remove();w.insertAdjacentHTML('beforeend','<p class="ty">감사합니다. 확인해서 지도에 넣겠습니다.<small>보통 며칠 안에 반영됩니다.</small></p>');setTimeout(off,3500)}}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(!a)return;e.preventDefault();var mb=document.getElementById('mb'),mn=document.getElementById('menu');if(mn&&!mn.hidden&&mb)mb.click();addOpen()});
 if(location.hash==='#add')setTimeout(addOpen,300);
 function auto(){var l=ok();if(!l||!w.hidden)return;l.auto=1;open(l)}
