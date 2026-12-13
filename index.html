@@ -399,7 +399,7 @@ function addOpen(){var pos=null;
   function set(ll){mk.setPosition(ll);pos.latitude=ll.getLat();pos.longitude=ll.getLng();pos.accuracy=0}
   kakao.maps.event.addListener(mk,'dragend',function(){set(mk.getPosition())});kakao.maps.event.addListener(m,'click',function(e){set(e.latLng)});setTimeout(function(){m.relayout();m.setCenter(c)},50)})}
  if(!navigator.geolocation){st.textContent='위치를 켜야 보낼 수 있습니다.';return}
- navigator.geolocation.getCurrentPosition(function(p){pos={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy};st.textContent='지금 위치를 찾았습니다.';sb.disabled=false;pin()},function(){st.textContent='위치를 못 잡았습니다. 위치 권한을 켜고 다시 열어 주세요.'},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+ navigator.geolocation.getCurrentPosition(function(p){pos={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy};st.textContent='지금 위치를 찾았습니다.';sb.disabled=false;pin()},function(){var c=null;try{if(L&&L.length)c={latitude:L[sel].x[1],longitude:L[sel].x[2]}}catch(_){}pos=c||{latitude:37.5665,longitude:126.978};pos.accuracy=0;st.textContent='위치를 못 잡았습니다. 지도에서 화장실 위치를 직접 눌러 주세요.';sb.disabled=false;pin()},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
  f.onsubmit=function(e){e.preventDefault();var n=f.n.value.trim();if(!n||!pos)return;
   try{fetch(REC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'add',n:n,m:f.m.value.trim(),la:pos.latitude,lo:pos.longitude,ac:pos.accuracy,dv:dv}),keepalive:true,mode:'no-cors'})}catch(_){}
   f.remove();w.querySelector('.anote').remove();x.remove();w.insertAdjacentHTML('beforeend','<p class="ty">감사합니다. 확인해서 지도에 넣겠습니다.<small>보통 며칠 안에 반영됩니다.</small></p>');setTimeout(off,3500)}}
