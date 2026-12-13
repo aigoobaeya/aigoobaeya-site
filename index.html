@@ -165,7 +165,7 @@ navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='grante
 function busIn(){stop();at=-1;man=false;cl.remove('on','s','bo');cl.add('bus');BI??=J('b/i.json').catch(()=>{BI=null;return null});gps();let v='';try{v=localStorage.bus||''}catch(e){}$('bn').value=v;$('bl').innerHTML='';scrollTo(0,0);$('bn').focus();$('bn').select()}
 $('bg').onclick=busIn;
 // 약속 장소 · 가는 길
-const KKEY='';let KK=null;
+const KKEY='5463fcc6e9b1b2f02b210b63d442a759';let KK=null;
 function kload(){if(!KKEY)return Promise.resolve(null);if(KK)return KK;KK=new Promise(r=>{const sc=document.createElement('script');sc.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey='+KKEY;sc.onload=()=>kakao.maps.load(()=>r(new kakao.maps.services.Places()));sc.onerror=()=>r(null);document.head.append(sc)});return KK}
 async function psearch(v){const out=[];const P=await kload();
  if(P){await new Promise(r=>P.keywordSearch(v,(d,st)=>{if(st===kakao.maps.services.Status.OK)d.slice(0,6).forEach(p=>out.push([p.place_name,+p.y,+p.x,(p.road_address_name||p.address_name||'').replace(/^(서울|경기|인천)\S*\s/,'$1 ').split(' ').slice(0,3).join(' ')]));r()}))}
