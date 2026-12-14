@@ -189,8 +189,8 @@ async function psearch(v){const out=[];const P=await kload();
  N.filter(x=>x[0].replace(/\s/g,'').includes(q)).sort((a,b)=>b[4]-a[4]||a[0].length-b[0].length).slice(0,P?3:6).forEach(x=>{if(!out.some(y=>y[0]===x[0]))out.push([x[0],x[1],x[2],x[3]])});return out}
 function sug(inp,box,pick){let tk=0;inp.oninput=async()=>{const v=inp.value.trim(),my=++tk;if(!v){box.innerHTML='';return}const c=await psearch(v);if(my!==tk)return;box.innerHTML='';
  c.forEach(x=>{const b=document.createElement('button');b.type='button';b.innerHTML=E(x[0])+(x[3]?'<small>'+E(x[3])+'</small>':'');b.onclick=()=>{inp.value=x[0];box.innerHTML='';pick({n:x[0],a:x[1],o:x[2]})};box.append(b)});
- if(!c.length)box.innerHTML='<p>찾는 곳이 없습니다. 역 이름이나 동네 이름으로 찾아보세요.</p>'};
- inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();box.querySelector('button')?.click()}}}
+ if(!c.length)box.innerHTML='<p>찾는 곳이 없습니다. 역 이름이나 동네 이름으로 찾아보세요.</p>';if(inp._ent){inp._ent=0;box.querySelector('button')?.click()}};
+ inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const b=box.querySelector('button');if(b)b.click();else inp._ent=1}}}
 function plIn(){stop();cl.remove('on','s','bus','bo','sub','rt');cl.add('pl');scrollTo(0,0);$('pq').value='';$('pg').innerHTML='';setTimeout(()=>$('pq').focus(),50)}
 $('plb').onclick=plIn;
 sug($('pq'),$('pg'),p=>{cl.remove('pl');window.ORG=p.n;scrollTo(0,0);find(p.a,p.o)});
@@ -199,7 +199,7 @@ function rtIn(){stop();cl.remove('on','s','bus','bo','sub','pl');cl.add('rt');sc
 $('rtb').onclick=rtIn;
 sug($('ra'),$('rag'),p=>{RA=p;RB?route():$('rb').focus()});
 sug($('rb'),$('rbg'),p=>{RB=p;RA?route():$('ra').focus()});
-$('rme').onclick=()=>{if(!navigator.geolocation){$('rtm').textContent='위치를 켜야 합니다.';return}$('ra').value='내 위치 찾는 중';navigator.geolocation.getCurrentPosition(p=>{RA={n:'내 위치',a:p.coords.latitude,o:p.coords.longitude};$('ra').value='내 위치';RB?route():$('rb').focus()},()=>{$('ra').value='';$('rtm').textContent='위치를 못 잡았습니다. 출발 장소를 직접 입력해 주세요.'},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})};
+$('rme').onclick=()=>{if(!navigator.geolocation){$('rtm').textContent='위치를 켜야 합니다.';return}$('ra').value='내 위치 찾는 중';navigator.geolocation.getCurrentPosition(p=>{RA={n:'내 위치',a:p.coords.latitude,o:p.coords.longitude};$('ra').value='내 위치';RB?route():$('rb').focus()},()=>{$('ra').value='';$('rtm').innerHTML='위치를 못 잡았습니다. 출발 장소를 직접 입력해 주세요.'+(INAPP?' <a class="ml" href="'+EXT().replace('#go','#route')+'">'+(IOS?'사파리로 열기':'크롬으로 열기')+'</a>':'');$('ra').focus()},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})};
 const rkm=m=>m<1000?Math.round(m/10)*10+'m':(m/1000).toFixed(1)+'km';
 let RM='';
 function rmode(m){RM=m;document.querySelectorAll('#rmd [data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===m))}
