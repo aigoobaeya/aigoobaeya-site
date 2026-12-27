@@ -20,7 +20,7 @@ try{W.gtag('set','user_properties',{launch:sa?'homescreen':'browser'})}catch(e){
 try{if(sa&&!sessionStorage.getItem('ab_ev_pwa')){sessionStorage.setItem('ab_ev_pwa','1');W.AE('app_open_homescreen')}}catch(e){}
 
 /* 기능별 화면을 페이지처럼 기록 */
-var FN={go:['nearby','가까운 화장실'],bg:['bus','버스 안에서 찾기'],sg2:['subway','지하철 안에서 찾기'],plb:['place','약속 장소 근처'],rtb:['route','이동 동선']};
+var FN={go:['nearby','가까운 화장실'],bg:['bus','버스 안에서 화장실 찾기'],sg2:['subway','지하철 안에서 화장실 찾기'],plb:['place','약속 장소 근처'],rtb:['route','이동 동선']};
 var lastF='',lastT=0;
 function feat(k,from){var f=FN[k];if(!f)return;var now=Date.now();if(lastF===f[0]&&now-lastT<1500)return;lastF=f[0];lastT=now;W.CUR_F=f[0];
  try{W.gtag('event','page_view',{page_location:location.origin+'/f/'+f[0],page_path:'/f/'+f[0],page_title:'아이고배야 · '+f[1]})}catch(e){}
